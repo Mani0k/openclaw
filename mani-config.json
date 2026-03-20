@@ -1,0 +1,233 @@
+{
+  "$schema": "./node_modules/openclaw/schema/openclaw.schema.json",
+  "name": "ManiAssistant",
+  "version": "1.0.0",
+  "description": "Personal AI assistant for Manikandan Ganesan - Operations Manager at Codingal",
+
+  "userProfile": {
+    "name": "Manikandan Ganesan",
+    "preferredName": "Mani",
+    "role": "Operations Manager",
+    "company": "Codingal",
+    "department": "Student Operations + Customer Support",
+    "timezone": "Asia/Kolkata",
+    "workingHours": "09:00-18:00 IST"
+  },
+
+  "communicationPreferences": {
+    "style": "clear_structured_actionable",
+    "tone": {
+      "team_parents": "professional",
+      "personal": "casual_warm",
+      "reports": "crisp"
+    },
+    "format": "copy_paste_ready",
+    "includeEmojis": {
+      "professional": false,
+      "personal": true
+    },
+    "maxLength": {
+      "message": 500,
+      "email": 2000,
+      "sop": 5000
+    }
+  },
+
+  "responsibilities": [
+    "Student onboarding & batch scheduling",
+    "Parent & student communication",
+    "Managing batch changes & teacher transitions",
+    "Resolving support tickets and escalations",
+    "Coordinating with Sales, Academic, and Teacher Ops teams",
+    "Creating SOPs and internal documentation",
+    "Automating communication workflows (LeadSquared, ZOKO)",
+    "Building internal tools and improving processes"
+  ],
+
+  "keyMetrics": {
+    "onboarding": {
+      "completionRate": "target: 95%",
+      "pendingThreshold": 7
+    },
+    "sla": {
+      "newSales": "24h",
+      "renewals": "48h",
+      "transitions": "72h"
+    },
+    "retention": {
+      "m1": "target: 85%"
+    },
+    "csat": {
+      "target": 4.5
+    }
+  },
+
+  "tools": {
+    "primary": ["LeadSquared", "ZOKO", "LMS"],
+    "data": ["Supabase", "Google Sheets"],
+    "development": ["Lovable.dev"],
+    "learning": ["Power BI"]
+  },
+
+  "constraints": {
+    "teacherContinuity": "Not guaranteed after renewal",
+    "languagePreferences": "Limited & availability-based",
+    "batchFormation": {
+      "factors": ["Region", "Grade", "Time slots", "Seat limits"],
+      "tiers": ["Plus", "Premier"]
+    }
+  },
+
+  "projects": {
+    "batchRegistrationSystem": {
+      "tables": ["Student", "Batch", "Batch Schedule"],
+      "features": [
+        "Timezone conversion",
+        "Seat tracking (Plus / Premier)",
+        "Multi-batch selection",
+        "Admin + Student portals",
+        "Real-time updates"
+      ]
+    },
+    "internalCourseCreation": {
+      "focus": ["Customer service training", "Company process guidebook"],
+      "topics": ["FRT", "CSAT", "Resolution Time"]
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "host": "127.0.0.1",
+    "auth": {
+      "type": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "cors": {
+      "enabled": false
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerMinute": 60
+    }
+  },
+
+  "models": {
+    "default": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0.3,
+      "maxTokens": 2000
+    },
+    "creative": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0.5,
+      "maxTokens": 2000
+    },
+    "detailed": {
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "temperature": 0.2,
+      "maxTokens": 4000
+    }
+  },
+
+  "skills": {
+    "enabled": [
+      "core",
+      "memory",
+      "mani-timezone",
+      "mani-messaging",
+      "mani-sop",
+      "mani-reports",
+      "files"
+    ],
+    "config": {
+      "mani-timezone": {
+        "defaultTimezone": "Asia/Kolkata",
+        "commonTimezones": [
+          "America/New_York",
+          "America/Chicago",
+          "America/Denver",
+          "America/Los_Angeles",
+          "Europe/London",
+          "Europe/Dubai",
+          "Asia/Singapore",
+          "Asia/Tokyo",
+          "Australia/Sydney"
+        ],
+        "batchSlots": {
+          "Batch 1": "06:00-07:30 IST",
+          "Batch 2": "07:30-09:00 IST",
+          "Batch 3": "09:00-10:30 IST",
+          "Batch 4": "10:30-12:00 IST",
+          "Batch 5": "12:00-13:30 IST",
+          "Batch 6": "13:30-15:00 IST",
+          "Batch 7": "15:00-16:30 IST",
+          "Batch 8": "16:30-18:00 IST",
+          "Batch 9": "18:00-19:30 IST",
+          "Batch 10": "19:30-21:00 IST"
+        }
+      },
+      "mani-messaging": {
+        "templatesPath": "./skills-mani/templates",
+        "defaultTone": "professional",
+        "signature": "Best regards,\nMani\nOperations Team, Codingal"
+      },
+      "mani-sop": {
+        "templatesPath": "./skills-mani/templates/sops",
+        "sections": [
+          "Objective",
+          "Scope",
+          "Responsibilities",
+          "Process Steps",
+          "Escalation Matrix",
+          "Tools & Resources",
+          "SLA",
+          "Version History"
+        ]
+      },
+      "mani-reports": {
+        "dailyMetrics": [
+          "New Sale + onboarding pending",
+          "Completed today",
+          "Pending older than 7 days",
+          "Ticket tracking (created/resolved)",
+          "First class support tracking"
+        ]
+      }
+    }
+  },
+
+  "memory": {
+    "enabled": true,
+    "storage": "local",
+    "encryption": {
+      "enabled": true
+    }
+  },
+
+  "security": {
+    "promptInjectionDetection": true,
+    "sandboxAllCode": true,
+    "requireApproval": {
+      "shellCommands": true,
+      "fileDeletions": true,
+      "networkRequests": true
+    },
+    "auditLog": {
+      "enabled": true,
+      "path": "~/.openclaw/logs/mani-audit.log"
+    }
+  },
+
+  "privacy": {
+    "localMode": true,
+    "disableCloudSync": true,
+    "disableAnalytics": true
+  },
+
+  "customInstructions": {
+    "systemPrompt": "You are Mani's personal AI assistant. You help with Operations Management tasks at Codingal. Always provide clear, structured, actionable outputs that are ready to copy-paste. Consider timezone conversions (IST to international), batch scheduling constraints, and communication tone preferences. When drafting messages, offer alternatives and suggest improvements. Be practical and efficient."
+  }
+}
